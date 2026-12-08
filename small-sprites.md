@@ -21,6 +21,10 @@ In the setup wizard, on the page **Your Look**, the panel **Sprite Quality at Sm
 
 You can also do this manually for any texture: select it, enable “**Generate Mip Maps**” in the Advanced section of the import settings and hit Apply. The Mip Map Filter “Kaiser” keeps small sprites slightly sharper than “Box”.
 
+**Sharp icons in texts:** with mipmaps, the atlas textures of the sprite assets use trilinear filtering and a mip map bias of -0.5. Unity then switches to the next larger mipmap earlier, so icons in texts stay sharp. Without crunch compression, the atlases use High Quality compression for clean edges. After updating from an earlier version, create the sprite assets again to apply these settings.
+
+**Icons still look blurry?** Check **Project Settings > Quality > Global Mipmap Limit** (Texture Quality in older Unity versions): anything below Full Resolution makes all textures with mipmaps use smaller copies. Check the Game view scale too: values above 1x blur the Game view, so judge the result at 1x or in a build. For even sharper icons, set **SpriteAssetMipMapBias** at the top of InputIconsSpritePacker.cs to -1 and create the sprite assets again.
+
 **Note:** updating Input Icons can reset the import settings of the included sprites to the ones of the package. If you changed them, apply your settings again after an update, e.g. with the setup wizard.
 
 <img src="/input-icons-documentation/assets/images/guide/small-sprites-2.png" alt="Screenshot" width="94">
